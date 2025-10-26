@@ -1,0 +1,15 @@
+{
+  "name": "syntrojs-examples-benchmark",
+  "version": "1.0.0",
+  "description": "Benchmark tools for SyntroJS examples",
+  "type": "module",
+  "scripts": {
+    "benchmark:bun": "cd ../src/09-microservices-docker && ./benchmark.sh bun",
+    "benchmark:node": "cd ../src/09-microservices-docker && ./benchmark.sh node",
+    "benchmark:compare": "cd ../src/09-microservices-docker && ./compare-results.sh",
+    "install:artillery": "npm install -g artillery"
+  },
+  "devDependencies": {
+    "artillery": "^2.0.0"
+  }
+}

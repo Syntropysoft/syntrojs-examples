@@ -1,0 +1,78 @@
+{
+  "name": "syntrojs-examples",
+  "version": "1.0.0",
+  "description": "Comprehensive examples for SyntroJS - FastAPI for Node.js",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "typecheck": "tsc --noEmit",
+    "start:gateway": "tsx src/09-microservices-docker/gateway/api-gateway.ts",
+    "start:user": "tsx src/09-microservices-docker/microservices/user/user-service.ts",
+    "start:product": "tsx src/09-microservices-docker/microservices/product/product-service.ts",
+    "start:order": "tsx src/09-microservices-docker/microservices/order/order-service.ts",
+    "start:all": "tsx src/09-microservices-docker/main.ts",
+    "docker:up": "docker compose -f src/09-microservices-docker/docker-compose.yml up --build",
+    "docker:down": "docker compose -f src/09-microservices-docker/docker-compose.yml down",
+    "docker:up:bun": "docker compose -f src/09-microservices-docker/docker-compose.yml up --build",
+    "docker:up:node": "docker compose -f src/09-microservices-docker/docker-compose.node.yml up --build",
+    "docker:down:bun": "docker compose -f src/09-microservices-docker/docker-compose.yml down",
+    "docker:down:node": "docker compose -f src/09-microservices-docker/docker-compose.node.yml down",
+    "docker:nats:up": "docker compose -f src/09-microservices-docker/docker-compose.yml up nats postgres -d",
+    "docker:services:up:bun": "docker compose -f src/09-microservices-docker/docker-compose.yml up gateway user-service product-service order-service --build",
+    "docker:services:up:node": "docker compose -f src/09-microservices-docker/docker-compose.node.yml up gateway user-service product-service order-service --build",
+    "docker:all:down": "docker compose -f src/09-microservices-docker/docker-compose.yml down && docker compose -f src/09-microservices-docker/docker-compose.node.yml down",
+    "benchmark:standalone:bun": "bun src/09-microservices-docker/microservices/user/user-service-standalone.ts",
+    "benchmark:standalone:node": "tsx src/09-microservices-docker/microservices/user/user-service-standalone.ts",
+    "benchmark:run": "artillery run src/09-microservices-docker/artillery-standalone.yml 2>&1 | tee results-standalone.txt",
+    "benchmark:minimal:bun": "bun src/09-microservices-docker/microservices/user/user-service-minimal.ts",
+    "benchmark:minimal:node": "tsx src/09-microservices-docker/microservices/user/user-service-minimal.ts",
+    "benchmark:minimal:run": "artillery run src/09-microservices-docker/artillery-minimal.yml 2>&1 | tee results-minimal.txt",
+    "benchmark:syntrojs:bun": "bun src/09-microservices-docker/microservices/user/user-service-syntrojs.ts",
+    "benchmark:syntrojs:node": "tsx src/09-microservices-docker/microservices/user/user-service-syntrojs.ts",
+    "benchmark:syntrojs:run": "artillery run src/09-microservices-docker/artillery-syntrojs.yml 2>&1 | tee results-syntrojs.txt"
+  },
+  "keywords": [
+    "syntrojs",
+    "examples",
+    "fastapi",
+    "api",
+    "typescript",
+    "nodejs"
+  ],
+  "author": "SyntropySoft",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@fastify/compress": "^8.1.0",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/helmet": "^13.0.2",
+    "@fastify/rate-limit": "^10.3.0",
+    "nats": "^2.20.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.5.3",
+    "@types/node": "^18.19.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "@vitest/ui": "^2.0.0",
+    "artillery": "^2.0.26",
+    "tsx": "^4.7.1",
+    "typescript": "^5.3.3",
+    "vitest": "^2.0.0"
+  },
+  "optionalDependencies": {
+    "@stryker-mutator/core": "^9.2.0",
+    "@stryker-mutator/typescript-checker": "^9.2.0",
+    "@stryker-mutator/vitest-runner": "^9.2.0"
+  }
+}

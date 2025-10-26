@@ -1,0 +1,41 @@
+config:
+  target: 'http://localhost:3001'
+  phases:
+    # Warm up
+    - duration: 30
+      arrivalRate: 100
+      name: "Warm up"
+    
+    # Sustained load
+    - duration: 120
+      arrivalRate: 500
+      name: "Sustained load"
+    
+    # Peak load
+    - duration: 60
+      arrivalRate: 1000
+      name: "Peak load"
+    
+    # Stress test
+    - duration: 30
+      arrivalRate: 1500
+      name: "Stress test"
+
+scenarios:
+  - name: "Ping Test"
+    weight: 40
+    flow:
+      - get:
+          url: "/ping"
+  
+  - name: "Users List"
+    weight: 40
+    flow:
+      - get:
+          url: "/users"
+  
+  - name: "User by ID"
+    weight: 20
+    flow:
+      - get:
+          url: "/users/{{ $randomInt(1, 3) }}"

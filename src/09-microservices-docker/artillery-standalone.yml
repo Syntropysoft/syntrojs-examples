@@ -1,0 +1,66 @@
+config:
+  target: 'http://localhost:3001'
+  phases:
+    # Warm up phase - Let runtime optimize
+    - duration: 30
+      arrivalRate: 10
+      name: "Warm up"
+    
+    # Moderate load
+    - duration: 60
+      arrivalRate: 50
+      name: "Moderate load"
+    
+    # High load
+    - duration: 60
+      arrivalRate: 100
+      name: "High load"
+    
+    # Sustained load
+    - duration: 120
+      arrivalRate: 150
+      name: "Sustained load"
+    
+    # Peak load
+    - duration: 60
+      arrivalRate: 200
+      name: "Peak load"
+    
+    # Stress test
+    - duration: 30
+      arrivalRate: 300
+      name: "Stress test"
+
+scenarios:
+  - name: "User CRUD Operations"
+    weight: 100
+    flow:
+      # GET all users
+      - get:
+          url: "/users"
+      
+      # GET specific user
+      - get:
+          url: "/users/1"
+      
+      # POST create user
+      - post:
+          url: "/users"
+          json:
+            name: "Test User {{ $randomString() }}"
+            email: "test{{ $randomString() }}@example.com"
+            age: "{{ $randomInt(18, 65) }}"
+      
+      # GET user by ID (random)
+      - get:
+          url: "/users/{{ $randomInt(1, 5) }}"
+      
+      # PUT update user
+      - put:
+          url: "/users/1"
+          json:
+            name: "Updated User"
+      
+      # GET all users again
+      - get:
+          url: "/users"

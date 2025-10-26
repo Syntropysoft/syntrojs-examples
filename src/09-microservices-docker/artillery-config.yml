@@ -1,0 +1,64 @@
+config:
+  target: 'http://localhost:3000'
+  phases:
+    # Warm up phase
+    - duration: 30
+      arrivalRate: 5
+      name: "Warm up"
+    
+    # Gradual load increase
+    - duration: 60
+      arrivalRate: 10
+      rampTo: 50
+      name: "Gradual load"
+    
+    # Sustained load
+    - duration: 120
+      arrivalRate: 50
+      name: "Sustained load"
+    
+    # Peak load
+    - duration: 60
+      arrivalRate: 100
+      name: "Peak load"
+    
+    # Stress test
+    - duration: 30
+      arrivalRate: 200
+      name: "Stress test"
+
+scenarios:
+  - name: "User CRUD Operations"
+    weight: 40
+    flow:
+      - get:
+          url: "/api/users"
+      - post:
+          url: "/api/users"
+          json:
+            name: "Test User {{ $randomString() }}"
+            email: "test{{ $randomString() }}@example.com"
+            age: "{{ $randomInt(18, 65) }}"
+      - get:
+          url: "/api/users/1"
+  
+  - name: "Product Operations"
+    weight: 30
+    flow:
+      - get:
+          url: "/api/products"
+      - get:
+          url: "/api/products/1"
+  
+  - name: "Order Operations"
+    weight: 30
+    flow:
+      - get:
+          url: "/api/orders"
+      - post:
+          url: "/api/orders"
+          json:
+            userId: "{{ $randomInt(1, 10) }}"
+            productId: "{{ $randomInt(1, 5) }}"
+            quantity: "{{ $randomInt(1, 10) }}"
+            total: "{{ $randomInt(10, 1000) }}"

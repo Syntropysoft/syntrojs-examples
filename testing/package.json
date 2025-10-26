@@ -1,0 +1,28 @@
+{
+  "name": "syntrojs-examples-testing",
+  "version": "1.0.0",
+  "description": "Testing configuration for SyntroJS examples",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "test:mutation": "stryker run",
+    "test:mutation:init": "stryker init"
+  },
+  "dependencies": {
+    "syntrojs": "0.3.4-alpha",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^9.2.0",
+    "@stryker-mutator/typescript-checker": "^9.2.0",
+    "@stryker-mutator/vitest-runner": "^9.2.0",
+    "@types/node": "^18.19.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "@vitest/ui": "^2.0.0",
+    "tsx": "^4.7.1",
+    "typescript": "^5.3.3",
+    "vitest": "^2.0.0"
+  }
+}

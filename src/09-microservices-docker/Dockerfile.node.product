@@ -1,0 +1,14 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy from project root
+COPY package*.json ./
+RUN npm install
+
+COPY tsconfig.json ./
+COPY src ./src
+
+EXPOSE 3002
+
+CMD ["npx", "tsx", "src/09-microservices-docker/microservices/product/product-service-entry.ts"]
